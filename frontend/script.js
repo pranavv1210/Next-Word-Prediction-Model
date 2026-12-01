@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const inputText = document.getElementById('input-text');
     let ghostTextElement = null;
+    let predictionRequestId = 0;
+    let debounceTimer = null;
 
     async function fetchPrediction(text) {
         try {
@@ -25,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showGhostText(predictedWord) {
         if (ghostTextElement) {
             ghostTextElement.remove();
+            ghostTextElement = null;
         }
 
         if (predictedWord && inputText.value.trim() !== '') {
@@ -53,17 +56,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    inputText.addEventListener('input', async () => {
+    inputText.addEventListener('input', () => {
         const text = inputText.value.trim();
-        if (text) {
-            const prediction = await fetchPrediction(text);
-            showGhostText(prediction);
-        } else {
-            if (ghostTextElement) {
-                ghostTextElement.remove();
-                ghostTextElement = null;
-            }
+        const requestId = ++predictionRequestId;
+
+        if (debounceTimer) {
+            clearTimeout(debounceTimer);
+            debounceTimer = null;
         }
+        if (ghostTextElement) {
+            ghostTextElement.remove();
+            ghostTextElement = null;
+        }
+        if (!text) return;
+
+        debounceTimer = setTimeout(async () => {
+            const prediction = await fetchPrediction(text);
+            if (requestId === predictionRequestId) {
+                showGhostText(prediction);
+            }
+        }, 250);
     });
 
     inputText.addEventListener('keydown', (e) => {
