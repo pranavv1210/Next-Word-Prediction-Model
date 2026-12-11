@@ -6,7 +6,7 @@
 
 ### 📝 Project Overview
 
-This project is a minimalist, full-stack web application that predicts the next word as a user types. The application demonstrates the power of **pre-trained deep learning models** for **natural language processing (NLP)**. The core of the application is a **GPT-2** model from the Hugging Face `transformers` library, which is specifically designed for text generation. The front end provides a clean, user-friendly interface that communicates with a lightweight Python backend to provide real-time suggestions.
+This project is a minimalist, full-stack web application that predicts the next word as a user types. The application demonstrates the power of **pre-trained deep learning models** for **natural language processing (NLP)**. The Flask API uses the pre-trained **GPT-2** model through Hugging Face `transformers` for text generation. A separate TensorFlow/Keras LSTM training script is also included in `backend/train_model.py`. The front end provides a clean, user-friendly interface that communicates with a lightweight Python backend to provide real-time suggestions.
 
 -----
 
@@ -25,8 +25,8 @@ This project is a minimalist, full-stack web application that predicts the next 
   * **Backend:**
       * **Python:** The primary language for the backend logic.
       * **Flask:** A micro-web framework used to create a simple API for the model.
-      * **TensorFlow:** The deep learning framework used by the training and inference code.
-      * 
+      * **Hugging Face `transformers`:** Loads the pre-trained GPT-2 text-generation pipeline used by the Flask API.
+      * **PyTorch:** Runs the GPT-2 inference pipeline.
   * **Frontend:**
       * **HTML:** For the basic structure of the web page.
       * **CSS:** For styling the minimalist UI.
@@ -48,7 +48,7 @@ next-word-predictor/
 ├── backend/
 │   ├── app.py                     # Flask application and API endpoint
 │   ├── requirements.txt           # Python dependencies
-│   ├── model/                     # Model artifacts used by the application
+│   ├── model/                     # Locally generated model artifacts
 ├── frontend/
 │   ├── index.html                 # Main web page
 │   ├── style.css                  # Stylesheet
