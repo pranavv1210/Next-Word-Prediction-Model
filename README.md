@@ -25,8 +25,8 @@ This project is a minimalist, full-stack web application that predicts the next 
   * **Backend:**
       * **Python:** The primary language for the backend logic.
       * **Flask:** A micro-web framework used to create a simple API for the model.
-      * **Hugging Face `transformers`:** The library used to load and run the pre-trained GPT-2 model.
-      * **PyTorch:** The deep learning framework required by the `transformers` library to run the model.
+      * **TensorFlow:** The deep learning framework used by the training and inference code.
+      * 
   * **Frontend:**
       * **HTML:** For the basic structure of the web page.
       * **CSS:** For styling the minimalist UI.
@@ -48,8 +48,7 @@ next-word-predictor/
 ├── backend/
 │   ├── app.py                     # Flask application and API endpoint
 │   ├── requirements.txt           # Python dependencies
-│   ├── model/                     # The pre-trained model files are stored here
-│   └── venv/                      # Python virtual environment
+│   ├── model/                     # Model artifacts used by the application
 ├── frontend/
 │   ├── index.html                 # Main web page
 │   ├── style.css                  # Stylesheet
@@ -95,7 +94,7 @@ cd Next-Word-Prediction-Model
     ```
 4.  Install the required Python libraries:
     ```bash
-    pip install Flask flask-cors transformers torch
+    pip install -r requirements.txt
     ```
 
 #### Step 3: Run the Application
