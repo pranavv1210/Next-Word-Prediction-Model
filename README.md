@@ -111,6 +111,23 @@ The web application should now be live and ready for you to use\!
 
 -----
 
+### API Contract
+
+The Flask backend exposes `POST /predict` and expects a JSON object with a non-empty string field named `text`.
+
+```json
+{
+  "text": "The weather today"
+}
+```
+
+- Input text is trimmed before generation and must be 500 characters or fewer.
+- A malformed/non-object JSON body, missing or non-string `text`, blank text, or text over the limit returns HTTP 400 with an `error` message.
+- If the GPT-2 pipeline could not load during startup, the endpoint returns HTTP 500.
+- Successful requests return a JSON object containing the generated `prediction` string.
+
+-----
+
 ### 🤝 Contributing
 
 This project is a personal portfolio piece. However, feel free to fork the repository, experiment, and share your suggestions.
